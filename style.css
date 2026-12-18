@@ -1,0 +1,628 @@
+/* =========================================================
+   Para Miki — estilos
+   Paleta de la referencia: pizarra, verde oscuro, crema y cielo nocturno
+   ========================================================= */
+
+:root {
+  --pizarra: #212833;
+  --verde-oscuro: #2F3322;
+  --crema: #F3E2B3;
+  --crema-texto: #F6E9C8;
+  --menu-fondo: #AFA5A5;
+  --texto-oscuro: #2B2B2B;
+  --dorado: #F2C14E;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --rebote: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Quicksand', system-ui, sans-serif;
+  color: var(--texto-oscuro);
+  background: var(--pizarra);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
+h1:focus, h2:focus, h3:focus { outline: none; }
+
+/* ---------- Pantallas ---------- */
+.pantalla {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(env(safe-area-inset-top, 0px) + 72px) 20px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s linear .8s;
+}
+
+.pantalla.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s;
+}
+
+/* Centra el contenido sin cortarlo cuando no entra en la pantalla */
+.cuerpo {
+  margin: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pantalla--inicio { padding: 24px; color: var(--crema); background: var(--pizarra); }
+.pantalla--menu { color: var(--texto-oscuro); background: var(--menu-fondo); }
+.pantalla--carta { color: var(--crema); background: var(--verde-oscuro); }
+.pantalla--frases { color: var(--crema-texto); background: #202644; }
+.pantalla--sorpresa { color: var(--crema); background: var(--pizarra); }
+
+/* ---------- Controles globales ---------- */
+.volver,
+.sonido {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  z-index: 100;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  background: rgba(20, 24, 32, .92);
+  color: var(--crema);
+  font-family: 'Special Elite', monospace;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.volver {
+  left: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s linear .5s;
+}
+
+.volver.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s;
+}
+
+.sonido { right: 14px; }
+
+.sonido svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sonido svg > path:first-child { fill: currentColor; stroke: none; }
+.sonido[aria-pressed="false"] .sonido__onda { display: none; }
+.sonido[aria-pressed="true"] .sonido__cruz { display: none; }
+
+/* ---------- Portada ---------- */
+.portada__cuerpo {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 60px);
+}
+
+.portada__galleta {
+  justify-self: center;
+  width: min(100%, 480px);
+  border-radius: 8px;
+  animation: galletaEntra 1.4s var(--ease) .15s backwards;
+  transition: transform .6s var(--ease);
+}
+
+.portada__galleta img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 24px rgba(0, 0, 0, .5));
+  animation: flotar 6s ease-in-out 2s infinite;
+}
+
+.portada__galleta:hover,
+.portada__galleta:focus-visible { transform: translateY(-6px) rotate(-2deg); }
+.portada__galleta:active { transform: scale(.98); }
+
+.portada__texto {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  line-height: 1.55;
+  color: var(--crema);
+  text-align: center;
+  animation: escribir 1.2s var(--ease) .9s backwards;
+}
+
+/* ---------- Menú: bloques de Minecraft ---------- */
+.menu__cabecera { text-align: center; }
+
+.menu__titulo {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(2.9rem, 9vw, 5.4rem);
+  line-height: 1.1;
+  color: #1E1E1E;
+}
+
+.menu__subtitulo {
+  margin-top: .3em;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  color: #3A3A3A;
+}
+
+.bloques {
+  width: min(960px, 100%);
+  margin-top: clamp(22px, 5vh, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 40px);
+}
+
+/* Cada carpeta es un bloque: textura pixelada, bisel de piedra y corazones de vida arriba */
+.bloque {
+  position: relative;
+  display: block;
+  width: clamp(150px, 26vw, 230px);
+  aspect-ratio: 1;
+  border: 4px solid #1A1A1A;
+  border-radius: 2px;
+  background: #3A3A3A;
+  overflow: hidden;
+  box-shadow:
+    inset 4px 4px 0 rgba(255, 255, 255, .22),
+    inset -4px -4px 0 rgba(0, 0, 0, .4),
+    0 10px 0 #151515,
+    0 18px 22px -8px rgba(0, 0, 0, .45);
+  transition: transform .18s linear, box-shadow .18s linear;
+}
+
+.bloque__textura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.bloque__vidas {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84%;
+}
+
+.bloque__vidas canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.bloque__placa {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 8%;
+  padding: clamp(6px, 1.2vw, 10px) 6px;
+  background: rgba(18, 16, 16, .86);
+  border: 3px solid #0C0C0C;
+  box-shadow: inset 0 0 0 2px #3B3B3B;
+  text-align: center;
+  color: #F5F5F5;
+}
+
+.bloque__nombre {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(.55rem, 1.1vw, .78rem);
+  line-height: 1.4;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.bloque__frase {
+  display: block;
+  margin-top: .4em;
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(.55rem, .95vw, .68rem);
+  line-height: 1.3;
+  color: #E7E2D2;
+}
+
+.bloque--carta    .bloque__nombre { color: #FFD27A; }
+.bloque--frases   .bloque__nombre { color: #C8F7A0; }
+.bloque--sorpresa .bloque__nombre { color: #FFB0A6; }
+
+.bloque:hover,
+.bloque:focus-visible {
+  transform: translateY(-6px);
+  box-shadow:
+    inset 4px 4px 0 rgba(255, 255, 255, .22),
+    inset -4px -4px 0 rgba(0, 0, 0, .4),
+    0 16px 0 #151515,
+    0 24px 26px -8px rgba(0, 0, 0, .5);
+}
+
+.bloque:active { transform: translateY(2px); }
+
+.bloque.is-pulsada { animation: bloqueGolpe .38s steps(4); }
+
+@keyframes bloqueGolpe {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+  60% { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+
+.menu__pie {
+  margin-top: clamp(40px, 8vh, 72px);
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(.85rem, 1.9vw, 1rem);
+  color: #2B2B2B;
+  text-align: center;
+}
+
+/* ---------- Carta ---------- */
+.carta__cuerpo {
+  width: min(1060px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+
+.carta__izq {
+  display: flex;
+  justify-content: center;
+}
+
+.carta__creeper {
+  width: min(100%, 470px);
+  height: auto;
+  pointer-events: none;
+  animation: flotar 7s ease-in-out infinite;
+}
+
+.carta__texto {
+  font-family: 'Gochi Hand', cursive;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.7;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+.carta__titulo {
+  font-family: 'Gochi Hand', cursive;
+  font-weight: 400;
+  font-size: 2.2em;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--crema);
+  text-underline-offset: .12em;
+  margin-bottom: .3em;
+}
+
+.carta__texto p + p { margin-top: 1.1em; }
+
+/* ---------- Frases ---------- */
+/* Cuadrícula 2 x 2: frase arriba a la izquierda, personajes arriba a la derecha,
+   aldeano abajo a la izquierda y la segunda frase abajo a la derecha. Nada se superpone. */
+.frases__cuerpo {
+  width: min(1000px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: clamp(24px, 5vw, 60px);
+  align-items: center;
+}
+
+.frase--1 { grid-column: 1; grid-row: 1; }
+.frases__amigos { grid-column: 2; grid-row: 1; justify-self: center; }
+.frases__aldeano { grid-column: 1; grid-row: 2; justify-self: center; }
+.frase--2 { grid-column: 2; grid-row: 2; }
+
+.frase {
+  z-index: 1;
+  font-family: 'Gochi Hand', cursive;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.5;
+  color: var(--crema-texto);
+  text-align: center;
+}
+
+.frase footer {
+  margin-top: .4em;
+  font-size: .9em;
+  color: #BFD8F2;
+}
+
+.frases__amigos {
+  width: min(100%, 320px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35));
+  animation: flotar 8s ease-in-out infinite;
+}
+
+.frases__aldeano {
+  width: min(100%, 190px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .35));
+  animation: mecer 7s ease-in-out infinite;
+}
+
+/* ---------- Sorpresa: cueva ---------- */
+.sorpresa__cuerpo { width: min(860px, 100%); }
+
+.sorpresa__cabecera {
+  text-align: center;
+  margin-bottom: clamp(12px, 2.5vh, 22px);
+}
+
+.sorpresa__etiqueta {
+  font-family: 'Special Elite', monospace;
+  font-size: .82rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.sorpresa__titulo {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  line-height: 1.1;
+  color: var(--crema);
+}
+
+.sorpresa__ayuda {
+  margin: .4em auto 0;
+  max-width: 560px;
+  font-size: clamp(1rem, 1.9vw, 1.12rem);
+  color: #C9C2B0;
+}
+
+.juego {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* El mapa se achica según la altura de la pantalla para que los botones siempre entren */
+.juego__escenario {
+  position: relative;
+  width: min(540px, 92vw, max(240px, calc(100dvh - 430px)));
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px #0B0D12, 0 22px 30px -14px rgba(0, 0, 0, .7);
+}
+
+#cueva {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  image-rendering: pixelated;
+  background: #0C0C10;
+}
+
+.juego__panel-capa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 10, 14, .55);
+}
+
+.juego__panel-capa.capa--suave {
+  place-items: end center;
+  padding-bottom: 14px;
+  background: transparent;
+}
+
+.juego__panel {
+  width: min(400px, 100%);
+  padding: clamp(18px, 3vw, 26px);
+  text-align: center;
+  border-radius: 6px;
+  background: #1B1D24;
+  color: var(--crema);
+  box-shadow: 0 0 0 3px #0B0D12, 0 0 0 5px #5C5C5C, 0 18px 30px -10px rgba(0, 0, 0, .7);
+  animation: aparecer .5s var(--ease) backwards;
+}
+
+.juego__titulo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(.8rem, 1.6vw, .95rem);
+  line-height: 1.5;
+  color: var(--dorado);
+}
+
+.juego__texto {
+  margin: .8em 0 1em;
+  font-size: clamp(1rem, 1.9vw, 1.1rem);
+  line-height: 1.45;
+}
+
+.boton {
+  min-height: 46px;
+  padding: .6rem 1.4rem;
+  border-radius: 4px;
+  border: 3px solid #0B0D12;
+  background: #5FA83A;
+  color: #F5FFE8;
+  font-family: 'Press Start 2P', monospace;
+  font-size: .7rem;
+  letter-spacing: .02em;
+  box-shadow: inset 0 -4px 0 #3D6F24;
+  transition: transform .15s var(--ease), background .2s;
+}
+
+.boton:hover { background: #6DBA44; transform: translateY(-2px); }
+.boton:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 #3D6F24; }
+
+/* Mandos en pantalla, para tocar con el dedo */
+.mandos {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+}
+
+.mando {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #8B8B8B;
+  color: #1E1E1E;
+  border: 3px solid #0B0D12;
+  box-shadow: inset 0 -4px 0 #5C5C5C;
+  transition: transform .08s ease, box-shadow .08s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mando svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+.mando:active,
+.mando.is-activo {
+  transform: translateY(3px);
+  box-shadow: inset 0 -1px 0 #5C5C5C;
+}
+
+.mando--arriba { grid-column: 2; grid-row: 1; }
+.mando--izq { grid-column: 1; grid-row: 2; }
+.mando--abajo { grid-column: 2; grid-row: 2; }
+.mando--der { grid-column: 3; grid-row: 2; }
+
+.juego__teclas {
+  font-family: 'Special Elite', monospace;
+  font-size: .8rem;
+  color: #C9C2B0;
+  text-align: center;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes galletaEntra {
+  from { opacity: 0; transform: translateX(-40px) rotate(-6deg) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes mecer {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+@keyframes escribir {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulsar {
+  0% { transform: scale(1); }
+  50% { transform: scale(.95); }
+  100% { transform: scale(1.02); }
+}
+
+/* Las animaciones de entrada se disparan al activarse cada pantalla */
+.pantalla.is-active .carta__texto { animation: escribir 1.2s var(--ease) .2s backwards; }
+.pantalla.is-active .frase { animation: aparecer 1.6s var(--ease) backwards; }
+.pantalla.is-active .frase--2 { animation-delay: 1.4s; }
+.pantalla.is-active .bloque { animation: aparecer .9s var(--ease) backwards; }
+.pantalla.is-active .bloque:nth-child(2) { animation-delay: .15s; }
+.pantalla.is-active .bloque:nth-child(3) { animation-delay: .3s; }
+
+/* ---------- Adaptación a celulares ---------- */
+@media (max-width: 760px) {
+  .portada__cuerpo { grid-template-columns: 1fr; }
+  .portada__galleta { width: min(70%, 360px); }
+
+  .carta__cuerpo { grid-template-columns: 1fr; }
+  .carta__creeper { width: min(80%, 320px); }
+
+  .frases__cuerpo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .frase--1 { grid-column: 1; grid-row: 1; }
+  .frases__amigos { grid-column: 1; grid-row: 2; width: min(60vw, 240px); }
+  .frases__aldeano { grid-column: 1; grid-row: 3; width: min(44vw, 170px); }
+  .frase--2 { grid-column: 1; grid-row: 4; }
+}
+
+@media (max-width: 620px) {
+  .bloque { width: clamp(130px, 42vw, 190px); }
+  .bloque__nombre { font-size: .55rem; }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
